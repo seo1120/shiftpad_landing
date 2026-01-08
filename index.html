@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIFT PAD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        main {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f4ff 15%, #e0e7ff 30%, #dbeafe 50%, #e0e7ff 70%, #f0f4ff 85%, #ffffff 100%);
+        }
+
+        /* Header */
+        header {
+            padding: 1.25rem 2rem;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: #666666;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero .title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #000000;
+        }
+
+        .hero .description {
+            font-size: 1.25rem;
+            color: #333333;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .description-line {
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            margin-top: 2.5rem;
+            padding: 1rem 2rem;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            background: #1d4ed8;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .cta-button .separator {
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+
+        .cta-button .arrow {
+            font-size: 1.2rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 2rem 2rem 6rem 2rem;
+            background: transparent;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 0;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-card:nth-child(1) {
+            border-color: #a78bfa;
+        }
+
+        .feature-card:nth-child(2) {
+            border-color: #fbbf24;
+        }
+
+        .feature-card:nth-child(3) {
+            border-color: #60a5fa;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card:nth-child(1) .card-icon {
+            background: linear-gradient(135deg, #e9d5ff 0%, #ddd6fe 100%);
+        }
+
+        .feature-card:nth-child(2) .card-icon {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .feature-card:nth-child(3) .card-icon {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #555555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: #1a1a1a;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.25rem;
+            }
+
+            .hero .title {
+                font-size: 2rem;
+            }
+
+            .hero .description {
+                font-size: 1.1rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .header-container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="shiftpad-logo.png" alt="SHIFT PAD" class="logo" />
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Stop wasting hours on Excel.</h1>
+                <p class="tagline">Schedule shifts in minutes, not spreadsheets.</p>
+                <div class="description">
+                    <p class="description-line">Managers create schedules in seconds.</p>
+                    <p class="description-line">Staff check shifts instantly on their phones.</p>
+                </div>
+                <a href="#" class="cta-button">
+                    Get Started <span class="separator"></span> it's free <span class="arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="card-icon">📅</div>
+                    <h3>Simple Scheduling</h3>
+                    <p>Create and manage schedules in seconds without complex Excel work.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon">📱</div>
+                    <h3>Mobile Access</h3>
+                    <p>Staff can check their shifts anytime, anywhere on their smartphones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon">🏪</div>
+                    <h3>Built for Small Businesses</h3>
+                    <p>A lightweight and simple scheduling solution for cafes, restaurants, and small shops.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SHIFT PAD. All rights reserved.</p>
+    </footer>
+</body>
+</html>
